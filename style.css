@@ -1,0 +1,224 @@
+
+:root{
+  --m:#b80d14;
+  --t:#7d050b;
+  --k:#ffc727;
+  --c:#fff0d6}
+
+*{
+  box-sizing:border-box;
+  margin:0}
+html{
+  scroll-behavior:smooth}
+
+body{
+  font:16px/1.6 Figtree,sans-serif;
+  color:var(--c);
+  background:repeating-conic-gradient(from 0 at 50% 30%,#ffffff08 0 8deg,transparent 0 16deg),radial-gradient(circle at 50% 30%,var(--m),var(--t)) fixed;
+  background-color:var(--t);
+  overflow-x:hidden}
+
+h1,h2,h3{
+  font-family:'Lilita One',sans-serif;
+  font-weight:400;
+  line-height:1}
+
+h1{
+  font-size:clamp(3.5rem,11vw,9rem)}
+h2{
+  font-size:clamp(2.4rem,6vw,4.5rem);
+  margin-bottom:16px}
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:5;
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  padding:12px 4vw;
+  background:#7d050bee;
+  align-items:center}
+
+nav b{
+  font:1.4rem 'Lilita One';
+  margin-right:auto;
+  color:var(--k)}
+nav a{
+  color:var(--c);
+  text-decoration:none}
+
+button,.btn{
+  font:700 .95rem Figtree;
+  background:var(--k);
+  color:#4a0306;
+  border:0;
+  border-radius:30px;
+  padding:10px 18px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  transition:transform .2s}
+
+button:hover,.btn:hover{
+  transform:scale(1.06)}
+
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  transition:opacity .4s}
+
+section{
+  min-height:100vh;
+  padding:90px 6vw;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start}
+
+.tx{
+  position:relative;
+  z-index:2;
+  max-width:440px;
+  text-shadow:0 2px 12px #500}
+.r{
+  align-self:flex-end}
+
+#home{
+  justify-content:flex-end;
+  touch-action:pan-y;
+  cursor:grab}
+
+#menu,#about,#contact{
+  z-index:2}
+#menu{
+  display:block;
+  background:var(--t)}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:16px}
+
+.card{
+  background:var(--c);
+  color:#4a0306;
+  border-radius:16px;
+  overflow:hidden;
+  padding-bottom:14px;
+  text-align:center;
+  transition:transform .25s}
+
+.card:hover{
+  transform:translateY(-6px)}
+.card img{
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover}
+.card h3{
+  font-size:1.15rem;
+  padding:10px 8px 2px}
+.card p{
+  font-weight:700;
+  margin-bottom:8px}
+
+#about,#contact{
+  background:var(--m);
+  min-height:60vh}
+
+#cart{
+  position:fixed;
+  z-index:9;
+  top:0;
+  right:0;
+  bottom:0;
+  width:min(360px,100%);
+  background:var(--c);
+  color:#4a0306;
+  padding:20px;
+  overflow:auto;
+  transform:translateX(105%);
+  transition:.3s}
+
+#cart.on{
+  transform:none}
+.it{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  border-bottom:1px solid #0002;
+  padding:8px 0}
+.it span{
+  flex:1}
+.it button{
+  padding:2px 11px}
+
+.s{
+  position:fixed;
+  z-index:3;
+  background:center/contain no-repeat;
+  pointer-events:none;
+  filter:drop-shadow(0 8px 8px #0006)}
+
+@media(max-width:700px){
+  nav{
+  gap:10px;
+  font-size:.82rem}
+nav b{
+  width:100%}
+#home,.st{
+  justify-content:flex-end}
+.r{
+  align-self:flex-start}
+.st .tx{
+  background:#7d050bd9;
+  padding:16px;
+  border-radius:16px}
+}
+
+#foto{
+  position:absolute;
+  right:8vw;
+  top:16vh;
+  height:65vh;
+  max-width:40vw;
+  object-fit:contain}
+.tiga-d #foto{
+  display:none}
+
+h1,h2{
+  animation:goyang 4s ease-in-out infinite}
+@keyframes goyang{
+  50%{
+  transform:translateY(-10px)}
+}
+
+.tx{
+  animation:masuk linear both;
+  animation-timeline:view();
+  animation-range:entry 0% cover 30%}
+@keyframes masuk{
+  from{
+  opacity:0;
+  translate:0 60px}
+}
+
+#home .tx{
+  animation:none}
+#flip{
+  margin-left:8px}
+
+@media(max-width:700px){
+  #foto{
+  right:auto;
+  left:20vw;
+  top:12vh;
+  height:38vh;
+  max-width:60vw}
+}
+
